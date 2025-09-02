@@ -16,7 +16,7 @@ module load default-s11
 module avail
 
 # Load the required modules
-module load <%= context.matlab_version %>
+module load matlab/24.1
 
 # List loaded modules
 module list
@@ -36,9 +36,9 @@ env
 # Launch the Jupyter Notebook Server
 set -x
 apptainer exec --cleanenv ${APPTAINER_GPU_ENABLE} \
-	--bind /ime,/scratch,/sw,/u,/taiga,/projects,/work,/etc/profile.d,/etc/cray-pe.d,/opt/cray,/var/spool/slurmd/conf-cache:/etc/slurm,/opt/slurm,/var/run/munge \
+	--bind /scratch,/sw,/u,/taiga,/projects,/etc/profile.d,/var/spool/slurmd/conf-cache:/etc/slurm,/var/run/munge \
 	--env PATH=${PATH} --env LD_LIBRARY_PATH=${LD_LIBRARY_PATH} --env MLM_LICENSE_FILE=${MLM_LICENSE_FILE} \
 	--env MWI_APP_HOST=${MWI_APP_HOST} --env MWI_APP_PORT=${MWI_APP_PORT} \
 	--env MWI_AUTH_TOKEN=${MWI_AUTH_TOKEN} \
 	--env MWI_MATLAB_STARTUP_SCRIPT="cd ${HOME}" --env MATLAB_HOME=${MATLAB_HOME} \
-	/sw/oodimages/matlab-proxy.sif matlab-proxy-app
+	/sw/apps/ood/matlab-proxy.sif matlab-proxy-app

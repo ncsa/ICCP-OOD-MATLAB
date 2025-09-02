@@ -12,19 +12,20 @@ Include: yum yum-utils
     yum-config-manager --add-repo http://172.29.128.19/install/repos/rhels9.4.0/x86_64/repos/rhel-9-for-x86_64-baseos-eus-rpms
     yum-config-manager --add-repo http://172.29.128.19/install/repos/rhels9.4.0/x86_64/repos/rhel-9-for-x86_64-appstream-eus-rpms
     yum-config-manager --add-repo http://172.29.128.19/install/repos/rhels9.4.0/x86_64/repos/codeready-builder-for-rhel-9-x86_64-eus-rpms
-    yum-config-manager --add-repo http://172.29.128.19/install/repos/general/x86_64/slurm
+    yum-config-manager --add-repo http://172.29.128.19/install/repos/general/x86_64/slurm/slurm-24.05.3
 
-    yum-config-manager --save --setopt=172.29.128.19_install_repos_codeready-builder-for-rhel-9-x86_64-eus-rpms.gpgcheck=0
-    yum-config-manager --save --setopt=172.29.128.19_install_repos_rhel-9-for-x86_64-baseos-eus-rpms.gpgcheck=0
-    yum-config-manager --save --setopt=172.29.128.19_install_repos_rhel-9-for-x86_64-appstream-eus-rpms.gpgcheck=0
-    yum-config-manager --save --setopt=172.29.128.19_install_repos_slurm.gpgcheck=0
+    yum-config-manager --save --setopt=172.29.128.19_install_repos_rhels9.4.0_x86_64_repos_codeready-builder-for-rhel-9-x86_64-eus-rpms.gpgcheck=0
+    yum-config-manager --save --setopt=172.29.128.19_install_repos_rhels9.4.0_x86_64_repos_rhel-9-for-x86_64-baseos-eus-rpms.gpgcheck=0
+    yum-config-manager --save --setopt=172.29.128.19_install_repos_rhels9.4.0_x86_64_repos_rhel-9-for-x86_64-appstream-eus-rpms.gpgcheck=0
+    yum-config-manager --save --setopt=172.29.128.19_install_repos_general_x86_64_slurm_slurm-24.05.3.gpgcheck=0
+
     yum -y update
     dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
 
     yum -y groupinstall "development tools"
     yum -y install "vim-enhanced"
     yum -y groupinstall minimal-environment
-    yum -y install python39 python39-setuptools python39-pip xorg-x11-server-Xvfb
+    yum -y install python3 python3-setuptools python3-pip xorg-x11-server-Xvfb
     yum -y install Lmod
     yum -y install `cat /matlab-deps.txt`
 
@@ -32,8 +33,8 @@ Include: yum yum-utils
     groupadd -g 93 slurm
     useradd -d /var/lib/slurm -u 93 -g slurm slurm
 
-    alternatives --set python3 /usr/bin/python3.9
-    alternatives --set python /usr/bin/python3.9
+#    alternatives --set python3 /usr/bin/python3.9
+#    alternatives --set python /usr/bin/python3.9
 
     pip3 install matlab-proxy
 
