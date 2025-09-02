@@ -1,6 +1,6 @@
-# Open OnDemand MATLAB App for Delta
+# Open OnDemand MATLAB App for ICCP
 
-Interactive MATLAB app for Delta's Open OnDemand portal
+Interactive MATLAB app for ICCP's Open OnDemand portal
 
 ## Requirements
 
@@ -20,5 +20,4 @@ On compute nodes (NOT the Open OnDemand node):
 
 ## Acknowledgements
 
- - [OSC/bc_osc_jupyter](https://github.com/OSC/bc_osc_jupyter)
  - [matlab-proxy](https://github.com/mathworks/matlab-proxy)
